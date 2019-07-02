@@ -7,7 +7,7 @@ class array_t{
 		unset($arr[$key]);
 	}
 	static function insert(&$arr,$val,$index){
-		return array_splice( $arr, $index, 0,$val);
+		return array_splice($arr, $index, 0, array($val));
 	}
 	static function sub(&$arr,$start,$stop){
 		return array_slice( $arr, $start, $stop, true );
@@ -23,7 +23,13 @@ class array_t{
 		return count($arr);
 	}
 	static function each(&$arr,&$key,&$val){
-		return (list( $key, $val ) = each( $arr ));
+		//each() is deprecated since PHP 7.2; emulate it with the array pointer
+		$key = key($arr);
+		if($key===NULL)
+			return false;
+		$val = current($arr);
+		next($arr);
+		return true;
 	}
 	static function pop(&$arr){
 		return array_pop($arr);

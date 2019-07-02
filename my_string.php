@@ -9,11 +9,12 @@ class string_t{
 	static function count($word,$str){
 		return substr_count($word,$str);
 	}
-	static function find_get($word,$str,$pos=0){
-		return strstr($word,$str,$pos);
+	static function find_get($word,$str,$before_needle=false){
+		//strstr's third argument is a flag, not an offset
+		return strstr($word,$str,$before_needle);
 	}
-	static function find_ignore_case($word,$str,$pos=0){
-		return stristr($word,$str,$pos);
+	static function find_ignore_case($word,$str,$before_needle=false){
+		return stristr($word,$str,$before_needle);
 	}
 	static function find($word,$str){
 		//returns false if not true
@@ -26,7 +27,7 @@ class string_t{
 		if($len===NULL){
 			if ($rep===NULL)
 				return wordwrap($word);
-			return wordwrap($word,NULL,$rep);
+			return wordwrap($word,75,$rep);
 		}
 		return wordwrap($word,$len,$rep);
 	}
