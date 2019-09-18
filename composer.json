@@ -1,0 +1,20 @@
+{
+    "name": "israelalagbe/php-utility",
+    "description": "A simple utility library for PHP strings and arrays",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Israel Alagbe",
+            "email": "israelalagbe53@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "PhpUtility\\": "src/"
+        }
+    }
+}
